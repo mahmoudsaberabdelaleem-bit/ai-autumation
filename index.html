@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <!-- ✅ SEO & Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmoud Saber | AI Automation Engineer & Workflow Designer</title>
+    <meta name="description" content="Professional automation engineer specializing in AI workflows, Make.com, Zapier, and intelligent business process automation. Turning complex tasks into streamlined systems.">
+    <meta name="keywords" content="AI automation, workflow designer, Make.com, Zapier, OpenAI, ChatGPT integration, business automation, API integration, Telegram bots, Google Workspace automation, n8n, CRM automation">
+    <meta name="author" content="Mahmoud Saber">
+    <meta property="og:title" content="Mahmoud Saber | AI Automation Engineer">
+    <meta property="og:description" content="Transforming business operations through intelligent automation and AI-powered workflows">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/0a192f/64ffda?text=AI+Automation+Solutions+by+Mahmoud+Saber">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- ✅ Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- ✅ Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mahmoud Saber",
+        "jobTitle": "AI Automation Engineer & Workflow Designer",
+        "url": "https://mahmoudsaber.github.io",
+        "sameAs": [
+            "https://www.fiverr.com/aiflowengineeer",
+            "https://wa.me/201069609878"
+        ],
+        "knowsAbout": ["AI Automation", "Make.com", "Zapier", "OpenAI", "Google Workspace", "Telegram Bots", "API Integration", "Workflow Design", "Business Process Automation"],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Service",
+            "email": "iselamed77@gmail.com",
+            "telephone": "+201069609878",
+            "url": "https://wa.me/201069609878"
+        }
+    }
+    </script>
+    
+    <style>
+        /* ✅ Modern CSS Variables */
+        :root {
+            --primary-color: #0c162d;
+            --secondary-color: #64ffda;
+            --accent-color: #ff2a6d;
+            --text-light: #e6f1ff;
+            --text-dark: #8892b0;
+            --bg-light: #112240;
+            --white: #ffffff;
+            --neon-glow: rgba(100, 255, 218, 0.5);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(17, 34, 64, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #020c1b 100%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ✅ Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--neon-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ✅ Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-circle {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--bg-light);
+            border-top-color: var(--secondary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 20px var(--neon-glow);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ✅ Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 25, 47, 0.98);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow);
+            background: rgba(10, 25, 47, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 10px var(--neon-glow);
+        }
+
+        .logo:hover {
+            color: var(--white);
+            transform: scale(1.05);
+            text-shadow: 0 0 20px var(--secondary-color);
+        }
+
+        .logo::before {
+            content: "⚡";
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ✅ Hero Section - Enhanced */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .ai-waves {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 500px;
+            height: 500px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: wave 4s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            animation-delay: 1s;
+            width: 600px;
+            height: 600px;
+        }
+
+        .wave:nth-child(3) {
+            animation-delay: 2s;
+            width: 700px;
+            height: 700px;
+        }
+
+        @keyframes wave {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.8rem;
+            animation: fadeInUp 1s ease;
+            background: linear-gradient(45deg, var(--secondary-color), #00d4ff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite, fadeInUp 1s ease;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.7s both;
+            flex-wrap: wrap;
+        }
+
+        /* ✅ Enhanced Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: width 0.8s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--secondary-color), #52e3c2);
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(100, 255, 218, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::after {
+            left: 100%;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 20px var(--neon-glow);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(45deg, #25D366, #1ebe5a);
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ✅ About Section - Glassmorphism */
+        .about-section {
+            background: var(--bg-light);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(100, 255, 218, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-icons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .icon-box {
+            background: var(--glass-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .icon-box:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            background: rgba(100, 255, 218, 0.1);
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.2);
+        }
+
+        .icon-box i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .icon-box:hover i {
+            transform: scale(1.2) rotateY(360deg);
+            filter: drop-shadow(0 0 10px var(--neon-glow));
+        }
+
+        /* ✅ 3D Skills Section - Ultra Creative */
+        .skills-3d-section {
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+            background: var(--primary-color);
+        }
+
+        .skills-3d-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(100, 255, 218, 0.03) 0%, transparent 50%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+            margin: 1rem auto 0;
+            border-radius: 3px;
+            animation: lineGrow 2s ease infinite;
+        }
+
+        @keyframes lineGrow {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.5); }
+        }
+
+        .skills-3d-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-sphere {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .skill-sphere:hover {
+            transform: scale(1.1) rotateY(180deg);
+        }
+
+        .sphere-face {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            background: radial-gradient(circle at 30% 30%, #112240, #0a192f);
+            border: 3px solid var(--secondary-color);
+            transition: all 0.4s ease;
+        }
+
+        .sphere-face.back {
+            transform: rotateY(180deg);
+            background: radial-gradient(circle at 70% 70%, #ff2a6d, #0a192f);
+            border-color: var(--accent-color);
+        }
+
+        .skill-sphere:hover .sphere-face {
+            box-shadow: 0 0 40px var(--neon-glow);
+            border-width: 4px;
+        }
+
+        .sphere-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .sphere-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .sphere-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        .back-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .back-content ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .back-content li {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            padding: 0.3rem 0;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .back-content li:hover {
+            color: var(--text-light);
+            transform: translateX(5px);
+        }
+
+        /* ✅ Portfolio - Advanced Cards */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(100, 255, 218, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--secondary-color);
+            box-shadow: 0 20px 50px rgba(100, 255, 218, 0.2);
+        }
+
+        .project-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-color), #ff5e7d);
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-header h3 {
+            color: white;
+            font-size: 1.3rem;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-body {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-body p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--secondary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-color);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .tag:hover::before {
+            left: 0;
+        }
+
+        .tag:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .status {
+            font-weight: bold;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .status.active {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+
+        .status.completed {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--secondary-color);
+            box-shadow: 0 0 10px var(--neon-glow);
+        }
+
+        .status.experimental {
+            background: rgba(255, 42, 109, 0.1);
+            color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(255, 42, 109, 0.2);
+        }
+
+        /* ✅ Contact - Glass Cards */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: var(--glass-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, var(--secondary-color), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .contact-item:hover::before {
+            opacity: 0.1;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--secondary-color);
+            box-shadow: 0 10px 30px rgba(100, 255, 218, 0.2);
+        }
+
+        .contact-item a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item:hover a {
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* ✅ Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            color: var(--text-dark);
+        }
+
+        /* ✅ Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 0 20px var(--neon-glow);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px) scale(1.1) rotate(360deg);
+            box-shadow: 0 0 30px var(--neon-glow);
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        /* ✅ Sections */
+        section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ✅ Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .skills-3d-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .skill-sphere {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .sphere-face {
+                width: 180px;
+                height: 180px;
+                padding: 1rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ✅ Magnetic Cursor Effect */
+        .magnetic {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- ✅ Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- ✅ Loading Animation -->
+    <div class="loader" id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- ✅ Header -->
+    <header id="header">
+        <nav class="container">
+            <a href="#home" class="logo magnetic">⚡ AiFlowEngineer</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="magnetic">Home</a></li>
+                <li><a href="#about" class="magnetic">About</a></li>
+                <li><a href="#skills-3d" class="magnetic">3D Skills</a></li>
+                <li><a href="#portfolio" class="magnetic">Projects</a></li>
+                <li><a href="#contact" class="magnetic">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ✅ Hero Section with 3D Waves -->
+    <section id="home" class="hero">
+        <div class="ai-waves">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Mahmoud Saber - AI Automation Engineer</h1>
+            <p class="subtitle">Intelligent Workflow Designer & Systems Architect</p>
+            <p>I bridge diverse platforms (Make / Zapier / OpenAI / Google Workspace) to build automated systems that save time and boost productivity</p>
+            
+            <div class="cta-buttons">
+                <a href="#skills-3d" class="btn btn-primary magnetic">📊 View 3D Skills</a>
+                <a href="https://www.fiverr.com/aiflowengineeer?public_mode=true" target="_blank" class="btn btn-secondary magnetic">💼 Fiverr Profile</a>
+                <a href="https://wa.me/201069609878" target="_blank" class="btn btn-whatsapp magnetic">📱 WhatsApp: +20 10 6960 9878</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">👨‍💻 About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Hi, I'm Mahmoud</h3>
+                    <p>A passionate automation engineer and AI workflow designer dedicated to helping businesses eliminate repetitive tasks through intelligent automation.</p>
+                    <p>I specialize in crafting custom solutions using ChatGPT, Make (Integromat), Zapier, and various AI APIs to create seamless integrations that transform how businesses operate.</p>
+                    <p>From smart email automation to complex data synchronization and AI-powered dashboards, I deliver robust, scalable solutions that drive productivity and innovation.</p>
+                </div>
+                
+                <div class="about-icons">
+                    <div class="icon-box magnetic">
+                        <i class="fas fa-robot"></i>
+                        <h4>OpenAI / ChatGPT</h4>
+                    </div>
+                    <div class="icon-box magnetic">
+                        <i class="fas fa-cogs"></i>
+                        <h4>Make.com Expert</h4>
+                    </div>
+                    <div class="icon-box magnetic">
+                        <i class="fas fa-bolt"></i>
+                        <h4>Zapier Pro</h4>
+                    </div>
+                    <div class="icon-box magnetic">
+                        <i class="fas fa-database"></i>
+                        <h4>Google Workspace</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ 3D Skills Section - Interactive -->
+    <section id="skills-3d" class="skills-3d-section">
+        <div class="container">
+            <h2 class="section-title">🛠️ Core Skills - 3D Interactive</h2>
+            
+            <div class="skills-3d-container">
+                <!-- Sphere 1: Automation Platforms -->
+                <div class="skill-sphere magnetic" data-skill="automation">
+                    <div class="sphere-face front">
+                        <i class="fas fa-cogs sphere-icon"></i>
+                        <h3 class="sphere-title">Automation Platforms</h3>
+                        <p class="sphere-subtitle">Click to explore</p>
+                    </div>
+                    <div class="sphere-face back">
+                        <div class="back-content">
+                            <h4>🧩 Expert Tools</h4>
+                            <ul>
+                                <li>• Make (Integromat) - Advanced</li>
+                                <li>• Zapier - Professional</li>
+                                <li>• n8n - Intermediate</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sphere 2: AI Integrations -->
+                <div class="skill-sphere magnetic" data-skill="ai">
+                    <div class="sphere-face front">
+                        <i class="fas fa-brain sphere-icon"></i>
+                        <h3 class="sphere-title">AI Integrations</h3>
+                        <p class="sphere-subtitle">Click to explore</p>
+                    </div>
+                    <div class="sphere-face back">
+                        <div class="back-content">
+                            <h4>🤖 AI Models</h4>
+                            <ul>
+                                <li>• OpenAI / ChatGPT API</li>
+                                <li>• Claude API</li>
+                                <li>• HuggingFace Models</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sphere 3: Data & APIs -->
+                <div class="skill-sphere magnetic" data-skill="data">
+                    <div class="sphere-face front">
+                        <i class="fas fa-database sphere-icon"></i>
+                        <h3 class="sphere-title">Data & APIs</h3>
+                        <p class="sphere-subtitle">Click to explore</p>
+                    </div>
+                    <div class="sphere-face back">
+                        <div class="back-content">
+                            <h4>📊 Technologies</h4>
+                            <ul>
+                                <li>• Google Sheets API</li>
+                                <li>• Webhooks & REST APIs</li>
+                                <li>• JSON & Data Parsing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sphere 4: Social Media -->
+                <div class="skill-sphere magnetic" data-skill="social">
+                    <div class="sphere-face front">
+                        <i class="fas fa-share-alt sphere-icon"></i>
+                        <h3 class="sphere-title">Social Media Systems</h3>
+                        <p class="sphere-subtitle">Click to explore</p>
+                    </div>
+                    <div class="sphere-face back">
+                        <div class="back-content">
+                            <h4>📱 Platforms</h4>
+                            <ul>
+                                <li>• Facebook Graph API</li>
+                                <li>• LinkedIn API</li>
+                                <li>• Telegram Bots</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Portfolio Section -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title">🚀 Featured Projects</h2>
+            <div class="portfolio-grid">
+                <!-- Project 1 -->
+                <div class="project-card magnetic">
+                    <div class="project-header"><h3>📤 Telegram → Sheets → Facebook Automation</h3></div>
+                    <div class="project-body">
+                        <p>Smart publishing system that automatically posts from Telegram to Facebook, logs content in Google Sheets, and updates status upon completion.</p>
+                        <div class="project-meta">
+                            <span class="tag">Telegram Bot</span>
+                            <span class="tag">Facebook API</span>
+                            <span class="tag">Make.com</span>
+                        </div>
+                        <div class="status active">✅ Active - November 2025</div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card magnetic">
+                    <div class="project-header"><h3>🎨 AI Content Generator + Auto Designer</h3></div>
+                    <div class="project-body">
+                        <p>System that generates AI-written content and automatically creates matching designs using Lucidpic API and Canva Integration.</p>
+                        <div class="project-meta">
+                            <span class="tag">ChatGPT API</span>
+                            <span class="tag">Lucidpic API</span>
+                            <span class="tag">Canva</span>
+                        </div>
+                        <div class="status experimental">🧪 Experimental - Coming Soon</div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card magnetic">
+                    <div class="project-header"><h3>🧠 Kids Zone Auto Poster</h3></div>
+                    <div class="project-body">
+                        <p>Automated posting system for children's educational content (books and images) using Make, Google Sheets, and OpenAI API.</p>
+                        <div class="project-meta">
+                            <span class="tag">OpenAI API</span>
+                            <span class="tag">Make.com</span>
+                            <span class="tag">Facebook Pages</span>
+                        </div>
+                        <div class="status completed">✅ Completed</div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card magnetic">
+                    <div class="project-header"><h3>📞 CRM Automation System</h3></div>
+                    <div class="project-body">
+                        <p>Comprehensive customer relationship management system integrating Google Sheets, Gmail, and Calendar for automated reminders and interaction tracking.</p>
+                        <div class="project-meta">
+                            <span class="tag">Google Sheets API</span>
+                            <span class="tag">Gmail API</span>
+                            <span class="tag">Make.com</span>
+                        </div>
+                        <div class="status completed">✅ Completed - October 2025</div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card magnetic">
+                    <div class="project-header"><h3>📧 Smart Email Marketing Automation</h3></div>
+                    <div class="project-body">
+                        <p>Intelligent email campaign system that sends personalized automated emails based on user behavior, with open/click tracking and performance analytics.</p>
+                        <div class="project-meta">
+                            <span class="tag">SendGrid API</span>
+                            <span class="tag">Google Analytics</span>
+                            <span class="tag">Zapier</span>
+                        </div>
+                        <div class="status active">✅ Active - September 2025</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">📞 Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-item magnetic">
+                    <h3>📧 Email</h3>
+                    <a href="mailto:iselamed77@gmail.com" target="_blank">iselamed77@gmail.com</a>
+                </div>
+                <div class="contact-item magnetic">
+                    <h3>💼 Fiverr Profile</h3>
+                    <a href="https://www.fiverr.com/aiflowengineeer?public_mode=true" target="_blank">fiverr.com/aiflowengineeer</a>
+                </div>
+                <div class="contact-item magnetic">
+                    <h3>📱 WhatsApp</h3>
+                    <a href="https://wa.me/201069609878" target="_blank">+20 10 6960 9878</a>
+                </div>
+                <div class="contact-item magnetic">
+                    <h3>🌐 Notion Portfolio</h3>
+                    <a href="https://www.notion.so/AiFlowEngineer-Automation-Portfolio-2a61af80f4be806090a9fc8b080917e2?source=copy_link" target="_blank">View Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Mahmoud Saber - AI Flow Engineer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ✅ Scroll to Top Button -->
+    <button class="scroll-top magnetic" id="scrollTop">↑</button>
+
+    <script>
+        // ✅ Custom Cursor
+        const cursor = document.getElementById('cursor');
+        const cursorFollower = document.getElementById('cursorFollower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                cursorFollower.style.left = e.clientX + 'px';
+                cursorFollower.style.top = e.clientY + 'px';
+            }, 100);
+
+            // Magnetic effect
+            const magneticElements = document.querySelectorAll('.magnetic');
+            magneticElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const distance = Math.sqrt(Math.pow(e.clientX - centerX, 2) + Math.pow(e.clientY - centerY, 2));
+                
+                if (distance < 150) {
+                    const force = (150 - distance) / 150;
+                    const angle = Math.atan2(e.clientY - centerY, e.clientX - centerX);
+                    const pushX = Math.cos(angle) * force * 10;
+                    const pushY = Math.sin(angle) * force * 10;
+                    el.style.transform = `translate(${pushX}px, ${pushY}px)`;
+                } else {
+                    el.style.transform = 'translate(0, 0)';
+                }
+            });
+        });
+
+        // ✅ Hide Loading
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1000);
+        });
+
+        // ✅ Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ✅ Section animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ✅ Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ✅ Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ✅ 3D Skills Interaction
+        document.addEventListener('mousemove', (e) => {
+            const spheres = document.querySelectorAll('.skill-sphere');
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+            
+            spheres.forEach((sphere, index) => {
+                const rotateX = mouseY * 15;
+                const rotateY = mouseX * 15;
+                sphere.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+        });
+
+        // ✅ Click to Flip Spheres
+        document.querySelectorAll('.skill-sphere').forEach(sphere => {
+            sphere.addEventListener('click', (e) => {
+                e.preventDefault();
+                sphere.style.transform += ' rotateY(180deg)';
+                
+                setTimeout(() => {
+                    sphere.style.transform = sphere.style.transform.replace(' rotateY(180deg)', '');
+                }, 3000);
+            });
+        });
+
+        // ✅ Enhanced Hover Effects
+        document.querySelectorAll('.project-card, .contact-item, .icon-box').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.filter = 'brightness(1.2)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.filter = 'brightness(1)';
+            });
+        });
+    </script>
+</body>
+</html>
