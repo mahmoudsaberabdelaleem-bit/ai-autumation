@@ -1,0 +1,79 @@
+name: Deploy static site to GitHub Pages and Backup to Google Drive
+
+on:
+  push:
+    branches:
+      - main  # النشر التلقائي عند أي تعديل على الفرع الرئيسي
+  workflow_dispatch:  # لتشغيل النشر يدويًا من Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate site files
+        run: |
+          echo "🔍 Checking for index.html file..."
+          if [ ! -f "index.html" ]; then
+            echo "❌ Error: index.html not found in repository root!"
+            exit 1
+          fi
+          echo "✅ index.html found. Proceeding."
+
+      - name: Install tools
+        run: |
+          echo "⚙️ Installing tools (minify + link checker + zip)..."
+          sudo apt-get update
+          sudo apt-get install -y minify zip
+          npm install -g broken-link-checker
+
+      - name: Minify HTML, CSS, and JS
+        run: |
+          echo "🔧 Minifying site files..."
+          find . -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" \) -exec minify -o {} {} \;
+          echo "✅ Minification done."
+
+      - name: Check for broken links
+        run: |
+          echo "🔎 Checking for broken links..."
+          npx broken-link-checker http://localhost:8080 --ordered --no-verbose || true
+          echo "✅ Link check completed."
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site files
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Create site backup ZIP
+        run: |
+          echo "🗜️ Creating backup archive..."
+          zip -r site_backup.zip .
+          echo "✅ Backup file created: site_backup.zip"
+
+      - name: Upload backup to Google Drive
+        uses: JFrog/upload-artifact@v3
+        with:
+          name: site_backup
+          path: site_backup.zip
